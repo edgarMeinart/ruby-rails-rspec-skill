@@ -1,95 +1,113 @@
-# Ruby & RSpec Skills for AI Coding Agents
+# Ruby, Rails & RSpec Skills for AI Coding Agents
 
-Expert-level Ruby, Rails, and RSpec knowledge packaged as skill files for AI coding agents. When loaded, your agent writes idiomatic Ruby, follows Rails conventions, and produces production-ready RSpec tests — automatically.
+AI agent skills are reusable instruction sets that extend your coding assistant with domain-specific expertise, loaded on demand so they don't bloat your context. This repository covers **Ruby, Rails, and RSpec** skills — code style, conventions, and testing patterns for production-ready Rails applications.
 
-## What Are Skills?
+> Inspired by [samber/cc-skills-golang](https://github.com/samber/cc-skills-golang).
 
-Skills are instruction files that inject domain expertise into AI coding agents (Claude Code, Cursor, Windsurf, etc.). Instead of prompting the agent every time with "use FactoryBot, not fixtures" or "follow the Ruby style guide," a skill teaches it once. The agent then applies that knowledge consistently across your entire project.
+## How to Use
 
-## What's Included
+Clone the repository and copy the skills into your agent's skill directory.
 
-### Skill Files
-
-| File | Lines | Scope |
-|------|-------|-------|
-| `ruby-skill.md` | 452 | **Combined** — Ruby style, Rails conventions, and RSpec patterns in one file. Compact and references `references/` for deep dives. |
-| `rspec-skill.md` | 1504 | **RSpec-focused** — Self-contained, deep coverage of RSpec testing only. Standalone, no external references needed. |
-
-Pick **one** based on your needs:
-- Working on a Rails project and want full-stack guidance? Use `ruby-skill.md`
-- Only need RSpec testing expertise? Use `rspec-skill.md`
-
-### Reference Files
-
-The `references/` directory contains detailed lookup material used by `ruby-skill.md`:
-
-| File | Lines | Content |
-|------|-------|---------|
-| `ruby-style.md` | 589 | Ruby code style — naming, formatting, flow control, strings, collections, methods, classes. Based on [rubystyle.guide](https://rubystyle.guide/). |
-| `rails-conventions.md` | 429 | Rails conventions — models, controllers, routing, migrations, ActiveRecord. Based on [rails.rubystyle.guide](https://rails.rubystyle.guide/). |
-| `rspec-patterns.md` | 492 | RSpec spec patterns — request, model, service, job, mailer, and system specs with full examples. |
-| `factories.md` | 295 | FactoryBot patterns — traits, transient attributes, inheritance, `build_stubbed`, best practices. |
-| `matchers.md` | 232 | RSpec matchers — equality, collections, changes, errors, predicates, shoulda-matchers, custom matchers. |
-| `rspec-config.md` | 221 | RSpec configuration — `spec_helper.rb`, `rails_helper.rb`, `.rspec`, SimpleCov, Capybara, DatabaseCleaner. |
-
-## Installation
-
-### Claude Code
-
-Claude Code loads skills from `~/.agents/skills/`. Each skill lives in its own directory with a `SKILL.md` file.
-
-**Option A: Full Ruby/Rails/RSpec skill (with references)**
+<details>
+<summary><b>Claude Code</b></summary>
 
 ```bash
-# Create skill directory
-mkdir -p ~/.agents/skills/ruby-rails-rspec
-
-# Copy skill and references
-cp ruby-skill.md ~/.agents/skills/ruby-rails-rspec/SKILL.md
-cp -r references/ ~/.agents/skills/ruby-rails-rspec/references/
+git clone https://github.com/edgarMeinart/ruby-rails-rspec-skill.git ~/.agents/skills/ruby-rails-rspec-skill
 ```
 
-**Option B: RSpec-only skill (standalone)**
+Claude Code auto-discovers skills from `~/.agents/skills/`.
+
+</details>
+
+<details>
+<summary><b>OpenCode</b></summary>
 
 ```bash
-mkdir -p ~/.agents/skills/rspec-ruby-rails
-cp rspec-skill.md ~/.agents/skills/rspec-ruby-rails/SKILL.md
+git clone https://github.com/edgarMeinart/ruby-rails-rspec-skill.git ~/.agents/skills/ruby-rails-rspec-skill
 ```
 
-After installation, restart Claude Code. The skill appears in the agent's available skills list and activates automatically when working with Ruby/Rails/RSpec files.
+OpenCode auto-discovers skills from `~/.agents/skills/`, `.opencode/skills/`, and `.claude/skills/`.
 
-### Cursor / Windsurf / Other Agents
+</details>
 
-Most agents support custom instructions via project-level or user-level config files. Copy the relevant skill content into your agent's instruction mechanism:
+<details>
+<summary><b>Cursor</b></summary>
 
-**Cursor** — Add to `.cursor/rules/`:
 ```bash
-cp ruby-skill.md .cursor/rules/ruby-rails.md
+git clone https://github.com/edgarMeinart/ruby-rails-rspec-skill.git ~/.cursor/skills/ruby-rails-rspec-skill
 ```
 
-**Windsurf** — Add to `.windsurfrules`:
+Cursor auto-discovers skills from `.agents/skills/` and `.cursor/skills/`.
+
+</details>
+
+<details>
+<summary><b>Copilot</b></summary>
+
+```bash
+git clone https://github.com/edgarMeinart/ruby-rails-rspec-skill.git ~/.copilot/skills/ruby-rails-rspec-skill
+```
+
+Copilot auto-discovers skills from `.copilot/skills/`.
+
+</details>
+
+<details>
+<summary><b>Codex (OpenAI)</b></summary>
+
+```bash
+git clone https://github.com/edgarMeinart/ruby-rails-rspec-skill.git ~/.agents/skills/ruby-rails-rspec-skill
+```
+
+Codex auto-discovers skills from `~/.agents/skills/` and `.agents/skills/`.
+
+</details>
+
+<details>
+<summary><b>Windsurf</b></summary>
+
+Copy skill content into `.windsurfrules`:
+
 ```bash
 cat ruby-skill.md >> .windsurfrules
 ```
 
-**Other agents** — Copy skill content into whatever custom instructions or system prompt mechanism your agent supports. The skill files are plain Markdown and work anywhere.
+</details>
 
-### Project-Level Installation
+<details>
+<summary><b>Project-level install (any agent)</b></summary>
 
-To share the skill with your team via the repo (instead of per-user install):
+Share skills with your team by cloning into your repo:
 
 ```bash
-# For Claude Code
-mkdir -p .agents/skills/ruby-rails-rspec
-cp ruby-skill.md .agents/skills/ruby-rails-rspec/SKILL.md
-cp -r references/ .agents/skills/ruby-rails-rspec/references/
+git clone https://github.com/edgarMeinart/ruby-rails-rspec-skill.git .agents/skills/ruby-rails-rspec-skill
 ```
 
-## Usage
+</details>
 
-Once installed, the skill activates automatically based on context. No manual invocation needed — the agent recognizes when it's working with Ruby, Rails, or RSpec and applies the skill.
+Update any installation with `cd <skill-directory> && git pull`.
 
-### What Changes
+## Skills
+
+| Skill | Scope | Description |
+|-------|-------|-------------|
+| `ruby-skill.md` | Ruby + Rails + RSpec | Combined skill — Ruby style, Rails conventions, and RSpec patterns. References `references/` for deep dives. |
+| `rspec-skill.md` | RSpec only | Self-contained RSpec testing skill. Deep coverage, no external references needed. |
+
+### Reference Files
+
+The `references/` directory contains detailed lookup material loaded on demand by `ruby-skill.md`:
+
+| File | Content |
+|------|---------|
+| `ruby-style.md` | Ruby code style — naming, formatting, flow control, strings, collections. Based on [rubystyle.guide](https://rubystyle.guide/). |
+| `rails-conventions.md` | Rails conventions — models, controllers, routing, migrations. Based on [rails.rubystyle.guide](https://rails.rubystyle.guide/). |
+| `rspec-patterns.md` | Spec patterns — request, model, service, job, mailer, and system specs. |
+| `factories.md` | FactoryBot — traits, transient attributes, inheritance, `build_stubbed`. |
+| `matchers.md` | RSpec matchers — equality, collections, changes, errors, shoulda-matchers. |
+| `rspec-config.md` | RSpec configuration — `spec_helper.rb`, `rails_helper.rb`, SimpleCov, Capybara. |
+
+## What Changes
 
 **Without the skill**, the agent might:
 - Use `should` syntax instead of `expect`
@@ -106,35 +124,6 @@ Once installed, the skill activates automatically based on context. No manual in
 - Tests all paths: happy, sad, edge, boundary
 - Uses `aggregate_failures`, metadata tags, shared examples
 - Mocks external boundaries, tests real behavior for internals
-- Configures `spec_helper.rb`, `rails_helper.rb`, SimpleCov correctly
-
-## Topics Covered
-
-### Ruby Style (`ruby-skill.md`)
-- Naming: `snake_case`, `CamelCase`, `SCREAMING_SNAKE_CASE`
-- Formatting: 2-space indentation, line length, whitespace
-- Flow control: `unless` vs `if !`, guard clauses, ternary
-- Strings, collections, methods, classes, modules
-
-### Rails Conventions (`ruby-skill.md`)
-- Models: validations, scopes, callbacks, enums
-- Controllers: strong params, before_action, response formats
-- Routing: RESTful resources, nested routes, concerns
-- Migrations: reversible, column types, index conventions
-- ActiveRecord: query interface, associations, eager loading
-
-### RSpec Testing (both skill files)
-- `describe`/`context` structure and naming conventions
-- `let`/`let!`/`subject` — lazy vs eager loading
-- FactoryBot — factories, traits, sequences, `build_stubbed`
-- Matchers — equality, collections, changes, errors, shoulda-matchers
-- Mocking — verified doubles, WebMock, VCR
-- Shared examples and shared contexts
-- Request, model, service, job, mailer, system specs
-- Time-dependent tests with `travel_to`/`freeze_time`
-- Background job testing (ActiveJob, Sidekiq)
-- Code coverage with SimpleCov
-- Metadata tags for filtering and organizing specs
 
 ## License
 
